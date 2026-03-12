@@ -2,36 +2,50 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    private Animator animator;
+    public float speed = 5f;
+    public float jumpForce = 7f;
+
+    private Rigidbody2D rb;
+    private bool isGrounded;
 
     void Start()
     {
-        animator = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
     }
 
     void Update()
     {
-        // Movimiento horizontal
+        Move();
+        Jump();
+    }
+
+    void Move()
+    {
         float move = Input.GetAxis("Horizontal");
+        rb.linearVelocity = new Vector2(move * speed, rb.linearVelocity.y);
+    }
 
-        if (move != 0)
+    void Jump()
+    {
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
-            animator.SetBool("isAttacking", true);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
-        else
-        {
-            animator.SetBool("isAttacking", false);
-        }
+    }
 
-        // Salto
-        if (Input.GetKeyDown(KeyCode.Space))
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
         {
-            animator.SetBool("isJumping", true);
+            isGrounded = true;
         }
+    }
 
-        if (Input.GetKeyUp(KeyCode.Space))
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
         {
-            animator.SetBool("isJumping", false);
+            isGrounded = false;
         }
     }
 }
