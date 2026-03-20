@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1779259934468151378}
   - component: {fileID: 6041291516282413933}
   - component: {fileID: 3252695616774714640}
+  - component: {fileID: -7988183994166153544}
   m_Layer: 0
   m_Name: Bomb_0
   m_TagString: Untagged
@@ -166,3 +167,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &-7988183994166153544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3309191814320810868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09fc9676a9dde78408be4f1ac7545396, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bomb
+  speed: 10
+  lifeTime: 2
